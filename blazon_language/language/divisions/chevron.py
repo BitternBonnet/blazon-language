@@ -27,7 +27,7 @@ class Chevron(Blazon, ABC):
         variable = get_int_value(self.chief)
         stack = get_int_value(self.base)
         operation = "Peek"
-        if is_metal(self.base.field_tincture):
+        if is_metal(self.ordinary.field_tincture):
             operation = "Pop"
 
         return f"{operation} from Stack{stack} and store it to Variable{variable}."

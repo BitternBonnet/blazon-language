@@ -17,6 +17,10 @@ class Escutcheon(Blazon, ABC):
 
         self.chief = Field(self.chief, self.tinctures[0], self.division, "chief")
         self.base = Field(self.base, self.tinctures[1], self.division, "base")
+
+        if not self.escutcheon:
+            self.escutcheon = {}
+            
         self.escutcheon = Field(self.escutcheon, self.tinctures[2], self.division, "escutcheon")
 
     def get_pseudocode(self):
