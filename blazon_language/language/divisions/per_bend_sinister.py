@@ -25,7 +25,7 @@ class PerBendSinister(Blazon, ABC):
         if is_metal(self.chief.field_tincture):
             return f"Output '{value}'."
         else:
-            if value == 32:
+            if value == 10:
                 return f"Output newline, the character value of {value}."
             else:
                 return f"Output '{chr(value)}', the character value of {value}."
