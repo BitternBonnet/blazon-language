@@ -39,7 +39,7 @@ def run(file, output_config, output_destination, pseudocode, no_images, no_progr
         print()
         print()
         print()
-    if not no_images: # "a double negative means proof positive" - clue (1985)
+    if not no_images:  # "a double negative means proof positive" - clue (1985)
         b.interpret_as_image()
         print()
         print()

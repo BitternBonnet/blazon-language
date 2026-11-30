@@ -25,8 +25,11 @@ class BranchManager:
         return self.functions.get(function)
 
     def pop_callstack(self, function):
+        if not len(self.callstack):
+            raise Exception("Callstack is empty.")
+
         last = self.callstack.pop()
         if last.get("f") == function:
             return last.get("i") + 1
         else:
-            raise Exception
+            raise Exception("Returned from function that does not match last on callstack.")

@@ -7,7 +7,11 @@ class VariableManager:
         self.variables[variable_label] = int(variable_value)
 
     def retrieve(self, variable_label):
-        return self.variables[variable_label]
+        try:
+            return self.variables[variable_label]
+
+        except KeyError as e:
+            raise Exception(f"Variable{variable_label} does not exist.", e)
 
     def push_stack(self, stack_label, stack_value):
         if not self.stacks.get(stack_label):

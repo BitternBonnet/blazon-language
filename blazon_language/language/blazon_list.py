@@ -40,6 +40,8 @@ class BlazonList:
         file = open(blazon, 'r')
         blazon_as_string = file.read()
 
+        self.fileLines = [substring.strip() for substring in blazon_as_string.split("\n")]
+
         # parse blazon
         parser = BlazonParser()
         ast = parser.parse(blazon_as_string, start='start')
@@ -103,6 +105,25 @@ class BlazonList:
         if self.settings.program_mode:
             self.interpret_as_program()
 
+    def convert_instruction_index_to_line_number(self, index):
+        not_whitespace_index = 0
+        line_index = 0
+
+        instructions = len(self.fileLines)
+        while line_index < instructions:
+            if not len(self.fileLines[line_index].strip()):
+                # this line is empty
+                line_index += 1
+            else:
+                # this line is not empty
+                if index is not_whitespace_index:
+                    return line_index + 1, self.fileLines[line_index]
+
+                line_index += 1
+                not_whitespace_index += 1
+
+        return -1, ""
+
     # Interpret as pseudocode
     def interpret_as_pseudocode(self):
         file = Path.joinpath(Path(self.settings.pseudocode.output_destination), f"blazon_as_pseudocode.txt")
@@ -162,7 +183,12 @@ class BlazonList:
             if self.settings.program.debug:
                 print(blazon.get_pseudocode())
 
-            branch = blazon.get_program(vm, bm)
+            try:
+                branch = blazon.get_program(vm, bm)
+
+            except Exception as e:
+                ex_info = self.convert_instruction_index_to_line_number(instruction)
+                raise Exception(e, f"Runtime error in Blazon, line {ex_info[0]}:\"{ex_info[1]}\"")
 
             if self.settings.program.debug:
                 print()
